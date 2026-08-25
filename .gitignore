@@ -1,0 +1,28 @@
+# Secretos: nunca subir la API key de Resend
+.env
+.env.local
+*.env
+!.env.example
+
+# Logs y estado en disco
+alertas.log
+alertas.log.*
+*.log
+cron.out
+state/*.json
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Editores / SO
+.vscode/
+.idea/
+.DS_Store

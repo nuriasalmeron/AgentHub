@@ -1,0 +1,118 @@
+# Palabras clave de la alerta BOE/BOIB.
+#
+# El fichero tiene dos bloques y el filtrado los trata de forma distinta:
+#
+#   [tema]    Espacios, figuras de proteccion, especies e instrumentos concretos.
+#             Son las que deciden si una disposicion es relevante.
+#
+#   [tramite] Terminos de procedimiento ("informacion publica", "alegaciones"...).
+#             Aparecen en casi todos los anuncios administrativos, asi que por si
+#             solos no disparan la alerta: sirven para marcar como PRIORITARIA una
+#             disposicion que ademas toca un tema, porque indica que hay un plazo
+#             abierto para presentar alegaciones.
+#
+# Con --modo todo se buscan los dos bloques indistintamente (filtro literal), y
+# con --modo titulo se buscan los dos bloques pero solo en el titulo.
+#
+# Reglas de escritura:
+# - Una palabra clave por linea. Se ignoran las lineas vacias y las que empiezan por #.
+# - La busqueda es insensible a mayusculas, tildes, guiones, apostrofes y punt volat:
+#   "informacion publica" encuentra "Informació Pública", y "al·legacions" encuentra
+#   tambien "al.legacions" o "allegacions".
+# - Los acronimos (2-6 letras en MAYUSCULAS: ZEC, ZEPA, AMP, PRUG...) se buscan
+#   respetando mayusculas y como palabra completa, para no marcar "AMPA" ni
+#   "ampliacion".
+
+[tema]
+# --- Figuras y redes de proteccion ---
+Natura 2000
+Xarxa Natura
+zona especial de conservación
+zona especial de conservació
+ZEC
+zona de especial protección para las aves
+zona d'especial protecció per a les aus
+ZEPA
+área marina protegida
+àrea marina protegida
+AMP
+espacio marino protegido
+espai marí protegit
+reserva marina
+reserva marina de interés pesquero
+reserva marina d'interès pesquer
+reserva natural
+parque nacional
+parc nacional
+parque natural
+parc natural
+
+# --- Planificacion e instrumentos de gestion ---
+plan de gestión
+pla de gestió
+plan rector de uso y gestión
+pla rector d'ús i gestió
+PRUG
+estrategia marina
+estratègia marina
+veda de pesca
+
+# --- Habitats y especies ---
+Posidonia oceanica
+
+# --- Espacios de Baleares (terrestres y marinos) ---
+Serra de Tramuntana
+Muntanyes d'Artà
+Sa Dragonera
+Arxipèlag de Cabrera
+Bahía de Palma
+Badia de Palma
+Norte de Menorca
+Nord de Menorca
+Levante de Mallorca
+Llevant de Mallorca
+Costa nordeste de Ibiza
+Illa de l'Aire
+Illes Malgrats
+Ponent de Mallorca
+Es Vedrà
+S'Albufera des Grau
+Ses Salines d'Eivissa
+Es Trenc-Salobrar de Campos
+Península de Llevant
+S'Estany d'Addaia
+
+# --- Espacios marinos de ambito estatal / internacional ---
+Canal de Menorca
+
+[tema-titulo]
+# Nombres cortos o ambiguos que tambien son apellidos, calles, mancomunidades
+# o marcas: cuentan como tema, pero solo se buscan en el TITULO, porque
+# buscarlos en el cuerpo del texto llena la alerta de falsos positivos
+# (p. ej. el apellido "Cabrera" o la "Mancomunitat Migjorn Mallorca").
+Es Freus
+Badies del Nord
+Costa Sud
+Cabrera
+Migjorn de Mallorca
+Punta de sa Creu
+Tagomago
+Isla del Toro
+Ses Bledes
+Vedranell
+Cap Vermell
+Cap de Ses Salines
+Emile Baudot
+Mallorca Channel
+Menorca Canal Sur
+Pelagos
+
+[tramite]
+# Terminos procedimentales: no disparan la alerta por si solos (salvo --modo todo),
+# pero marcan como prioritaria una disposicion que ademas toca un tema.
+información pública
+informació pública
+exposición pública
+exposició pública
+alegaciones
+al·legacions
